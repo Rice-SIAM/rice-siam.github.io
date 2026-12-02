@@ -5,7 +5,7 @@ type: internship
 level: graduate
 location: Livermore, CA
 audience: Computer science, mathematics, and related STEM fields
-url: https://www.llnl.gov/join-our-team/careers/find-your-job/all/all/3743990014982439
+url: https://www.llnl.gov/join-our-team/careers/find-your-job/all/all/3743990016986046
 summary: Technical and research work with Computing staff in computational science, cyber defense, numerical methods, and related areas.
 deadline: 2027-01-15
 ---
