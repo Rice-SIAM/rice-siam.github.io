@@ -225,5 +225,17 @@ if (shell) {
 const outDir = path.join(root, 'out')
 await mkdir(outDir, { recursive: true })
 const outFile = path.join(outDir, `${eventId}-banner.png`)
-await sharp(frame).composite(layers).png().toFile(outFile)
+// Trim the leaf ends so the email picture is a little less wide.
+const side = 180
+const composed = await sharp(frame).composite(layers).png().toBuffer()
+const composedMeta = await sharp(composed).metadata()
+await sharp(composed)
+  .extract({
+    left: side,
+    top: 0,
+    width: composedMeta.width - side * 2,
+    height: composedMeta.height,
+  })
+  .png()
+  .toFile(outFile)
 console.log(outFile)
