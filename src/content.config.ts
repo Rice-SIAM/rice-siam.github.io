@@ -16,7 +16,7 @@ const events = defineCollection({
       imageAlt: z.string().optional(),
       featured: z.boolean().default(false),
       allDay: z.boolean().default(false),
-      decor: z.enum(['games', 'sports']).optional(),
+      decor: z.enum(['games', 'grill', 'sports']).optional(),
       sponsor: z.enum(['shell']).optional(),
       draft: z.boolean().default(false),
     })
