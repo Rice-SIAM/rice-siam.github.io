@@ -19,6 +19,14 @@ FLYER_PATH=/events/<id>/flyer npm run flyer:pdf
 
 That writes `out/rice-siam-events-<id>.pdf` and a matching `.png`.
 
+An email banner is a separate wide picture. Seasonal frames live in `banner/frames/` and are not published. `fall.jpg` is the leaf border with an empty center. A winter, spring, or summer frame belongs there under that name, with the same empty center and no words, owl, or logos.
+
+```bash
+npm run banner -- <event-id> fall
+```
+
+That reads the event file and writes `out/<event-id>-banner.png`.
+
 Each new month, change `id`, `issue`, `month`, `subject`, and `asOf`, then point `featured` at this month’s lead. Rebuild. Do not send another full issue in the same month.
 
 ```bash
@@ -63,15 +71,15 @@ featured:
 
 These are ideas for officers, not a public schedule. Add an event file only when the date is known. Chapter history already includes pub nights at Valhalla, game nights, and fall / spring / end-of-semester barbecues.
 
-| Idea                                 | Notes from chapter history or similar Rice groups                                                                                     |
-| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------- |
-| SIAM Pub Night                       | Recurring social at Valhalla, under Keck Hall. Food and drinks. A natural first gathering.                                            |
-| Halloween movie night                | One-night social with a film, snacks, and drinks. Use a chapter title; do not copy another group’s name.                              |
-| Game night                           | Board, card, or video games. Past joint events with GradGames.                                                                        |
-| End-of-semester BBQ                  | Late November or after finals. Graduate Commons, outside Valhalla in past years. Needs a grill lead and a date before you publish it. |
-| Welcome social                       | Food and drinks, optional structured intros. Valhalla, under Keck Hall, is a usual room when it is booked.                            |
-| Quiet make-and-take or study hangout | Crafts or snacks without a program, if someone will host it.                                                                          |
-| Talk, panel, or journal club         | Academic events still belong on the same calendar.                                                                                    |
+| Idea                                 | Notes from chapter history or similar Rice groups                                                                        |
+| ------------------------------------ | ------------------------------------------------------------------------------------------------------------------------ |
+| SIAM Pub Night                       | Recurring social at Valhalla, under Keck Hall. Food and drinks. A natural first gathering.                               |
+| Halloween movie night                | One-night social with a film, snacks, and drinks. Use a chapter title; do not copy another group’s name.                 |
+| Game night                           | Board, card, or video games. Past joint events with GradGames.                                                           |
+| Fall BBQ or Spring BBQ               | Graduate Commons, outside Valhalla. Each season keeps its own name. Needs a grill lead and a date before you publish it. |
+| Welcome social                       | Food and drinks, optional structured intros. Valhalla, under Keck Hall, is a usual room when it is booked.               |
+| Quiet make-and-take or study hangout | Crafts or snacks without a program, if someone will host it.                                                             |
+| Talk, panel, or journal club         | Academic events still belong on the same calendar.                                                                       |
 
 Do not list CMOR-only graduate seminars as chapter events.
 
