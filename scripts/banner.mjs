@@ -6,17 +6,21 @@
  * Frames live in banner/frames/<frame>.jpg, next to this script, and are not published.
  * The picture is written to out/<event-id>-banner.png.
  */
+import { execFile } from 'node:child_process'
 import { existsSync } from 'node:fs'
-import { mkdir, readFile } from 'node:fs/promises'
+import { mkdtemp, mkdir, readFile, rm, stat } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { promisify } from 'node:util'
 import { parse } from 'yaml'
 import sharp from 'sharp'
 
+const run = promisify(execFile)
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const CHICAGO = 'America/Chicago'
-const georgia = '/System/Library/Fonts/Supplemental/Georgia.ttf'
-const georgiaBold = '/System/Library/Fonts/Supplemental/Georgia Bold.ttf'
+const textSource = path.join(root, 'scripts/banner-text.swift')
+const textTool = path.join(root, 'out/banner-text')
 
 const owls = {
   grill: 'owl-grill.png',
@@ -80,21 +84,25 @@ function timeLine(start, end) {
   return `${clock(start)} – ${clock(end)}`
 }
 
-function textSvg(text, size, fill, bold) {
-  const family = bold ? 'Georgia Bold' : 'Georgia'
-  const file = bold ? georgiaBold : georgia
-  const escaped = text.replace(/&/g, '&amp;')
-  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="2400" height="420">
-    <style>@font-face { font-family: '${family}'; src: url('file://${file}'); }</style>
-    <text x="0" y="300" font-family="${family}, Georgia, serif" font-size="${size}" fill="${fill}">${escaped}</text>
-  </svg>`)
+// SVG font-face does not load Georgia in the image library this script uses,
+// so the letters are drawn with Core Text.
+async function textRenderer() {
+  const source = await stat(textSource)
+  const built = existsSync(textTool) ? await stat(textTool) : null
+  if (!built || built.mtimeMs < source.mtimeMs) {
+    await mkdir(path.dirname(textTool), { recursive: true })
+    await run('swiftc', ['-O', '-o', textTool, textSource])
+  }
+  return textTool
 }
 
-async function renderText(text, size, fill, bold) {
-  const png = await sharp(textSvg(text, size, fill, bold))
-    .png()
-    .toBuffer()
-  return sharp(png).trim().png().toBuffer()
+async function renderText(tool, text, size, fill, bold) {
+  const dir = await mkdtemp(path.join(tmpdir(), 'banner-text-'))
+  const png = path.join(dir, 'line.png')
+  await run(tool, [text, String(size), bold ? 'bold' : 'regular', fill.slice(1), png])
+  const trimmed = await sharp(png).trim().png().toBuffer()
+  await rm(dir, { recursive: true, force: true })
+  return trimmed
 }
 
 // A 1024×438 frame has extra white in the middle. Keep the leaf edges and
@@ -140,11 +148,12 @@ const frame = await wideFrame(framePath(frameName))
 const frameMeta = await sharp(frame).metadata()
 const W = frameMeta.width
 
-const titleImg = await renderText(title, 92, '#111111', true)
-const dateImg = await renderText(when, 48, '#111111', true)
-const timeImg = await renderText(hours, 50, '#00205B', false)
-const placeImg = place ? await renderText(place, 30, '#00205B', false) : null
-const labelImg = await renderText('Sponsored by', 26, '#00205B', false)
+const drawText = await textRenderer()
+const titleImg = await renderText(drawText, title, 84, '#111111', true)
+const dateImg = await renderText(drawText, when, 46, '#111111', true)
+const timeImg = await renderText(drawText, hours, 42, '#00205B', false)
+const placeImg = place ? await renderText(drawText, place, 34, '#00205B', false) : null
+const labelImg = await renderText(drawText, 'Sponsored by', 30, '#00205B', false)
 const titleMeta = await sharp(titleImg).metadata()
 const dateMeta = await sharp(dateImg).metadata()
 const timeMeta = await sharp(timeImg).metadata()
@@ -152,25 +161,25 @@ const placeMeta = placeImg ? await sharp(placeImg).metadata() : { width: 0, heig
 const labelMeta = await sharp(labelImg).metadata()
 
 const layers = []
-const titleY = 58
+const titleY = 56
 layers.push({ input: titleImg, left: Math.round((W - titleMeta.width) / 2), top: titleY })
-const dateY = titleY + titleMeta.height + 6
+const dateY = titleY + titleMeta.height + 18
 layers.push({ input: dateImg, left: Math.round((W - dateMeta.width) / 2), top: dateY })
 
 let blockBottom = dateY + dateMeta.height
 if (owlFile) {
-  const owl = await fitted(path.join(root, 'public/images/flyer', owlFile), 250)
+  const owl = await fitted(path.join(root, 'public/images/flyer', owlFile), 195)
   const textW = Math.max(timeMeta.width, placeMeta.width)
-  const textH = timeMeta.height + (placeImg ? 6 + placeMeta.height : 0)
-  const groupW = owl.width + 32 + textW
+  const textH = timeMeta.height + (placeImg ? 12 + placeMeta.height : 0)
+  const groupW = owl.width + 40 + textW
   const groupX = Math.round((W - groupW) / 2)
-  const groupY = dateY + dateMeta.height + 12
-  const textX = groupX + owl.width + 32
+  const groupY = dateY + dateMeta.height + 28
+  const textX = groupX + owl.width + 40
   const textY = groupY + Math.round((owl.height - textH) / 2)
   layers.push({ input: owl.input, left: groupX, top: groupY })
   layers.push({ input: timeImg, left: textX, top: textY })
   if (placeImg) {
-    layers.push({ input: placeImg, left: textX, top: textY + timeMeta.height + 6 })
+    layers.push({ input: placeImg, left: textX, top: textY + timeMeta.height + 12 })
   }
   blockBottom = groupY + owl.height
 } else {
@@ -180,10 +189,10 @@ if (owlFile) {
     layers.push({
       input: placeImg,
       left: Math.round((W - placeMeta.width) / 2),
-      top: textY + timeMeta.height + 6,
+      top: textY + timeMeta.height + 12,
     })
   }
-  blockBottom = textY + timeMeta.height + (placeImg ? 6 + placeMeta.height : 0)
+  blockBottom = textY + timeMeta.height + (placeImg ? 12 + placeMeta.height : 0)
 }
 
 const siam = await fitted(path.join(root, 'public/images/branding/siam/logo-siam-blue.png'), 44)
@@ -193,7 +202,7 @@ const gap = 16
 const rowH = Math.max(siam.height, shell?.height ?? 0, labelMeta.height)
 const marksW = shell ? siam.width + gap + 2 + gap + labelMeta.width + 12 + shell.width : siam.width
 const marksX = Math.round((W - marksW) / 2)
-const marksY = blockBottom + 4
+const marksY = blockBottom + 40
 const sepH = 30
 layers.push({
   input: siam.input,
