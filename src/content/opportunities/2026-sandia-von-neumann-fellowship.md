@@ -7,6 +7,7 @@ audience: PhD in applied or computational mathematics, or a related area such as
 url: https://sandia.jobs/albuquerque-nm/john-von-neumann-fellowship-2027/0423BBE2BC034013AF3EE647AB80DE81/job/
 summary: Self-directed research in computational science. One year, with the option of a second. Full consideration is November 18, 2026.
 showSummary: true
-# The posting gives a full-consideration date and does not give a close date. This field is not shown on the page.
+# Closed 14 December 2026. The posting says John von Neumann Fellowship 2027 has expired.
+draft: true
 removeAfter: 2027-08-31
 ---
