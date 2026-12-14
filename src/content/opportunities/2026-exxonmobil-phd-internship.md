@@ -9,5 +9,6 @@ url: https://jobs.exxonmobil.com/job/Spring-PhD-Students-Seeking-Internship-Oppo
 summary: Includes applied and computational mathematics among other STEM fields. The assignment depends on placement.
 showSummary: true
 # The posting does not list a close date. This field is not shown on the page.
-removeAfter: 2026-12-31
+# The card stays up through 31 May 2027, before summer internships begin.
+removeAfter: 2027-05-31
 ---
