@@ -8,7 +8,9 @@ const data = await getNewsletterData()
 
 <FlyerLayout
   title={`${data.site.shortName} newsletter, ${data.issue.month}`}
-  description={`${data.featured.title}. ${data.featured.summary}`}
+  description={data.featured
+    ? `${data.featured.title}. ${data.featured.summary}`
+    : (data.issue.intro ?? data.issue.subject)}
 >
   <NewsletterFlyer data={data} />
 </FlyerLayout>

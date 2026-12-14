@@ -2,30 +2,27 @@
 # Events, internships, jobs, and fellowships come from the site collections as of `asOf`.
 # Workshops and conferences the chapter does not host come from `src/content/conferences/`.
 # To feature the next gathering, set featured.eventId to the events collection id.
+# Omit featured when this issue has no chapter gathering. Conferences stay in their own section.
 # Pub nights are at Valhalla, under Keck Hall.
 
-id: 2026-11
-issue: 3
-month: November 2026
+id: 2026-12
+issue: 4
+month: December 2026
 headline: Newsletter
 greeting: Hi, Rice SIAM.
 intro: >-
-  Thanksgiving recess is Wednesday–Friday, November 25–27, with no scheduled
-  classes. The last day of classes is Friday, December 4. The fall barbecue is
-  Wednesday, December 9, 5–8 PM.
-subject: 'Rice SIAM — November 2026: Thanksgiving Party, recess, and the fall barbecue'
-asOf: 2026-11-18T00:00:00-06:00
+  Happy holidays. The fall semester ends Tuesday, December 15.
+subject: 'Rice SIAM — December 2026: Happy holidays'
+asOf: 2026-12-16T00:00:00-06:00
 maxEvents: 8
-maxOpportunities: 5
-maxJobs: 4
+maxOpportunities: 10
+maxJobs: 13
 maxFellowships: 9
 maxConferences: 5
 conferencesTitle: Conferences and workshops
+# Dated listings after this day wait. Listings with no apply-by date are included after the dated ones.
+opportunityUntil: 2027-10-20T23:59:59.999-05:00
 omitOpportunityIds: []
-featured:
-  kicker: Next gathering
-  eventId: 2026-11-19-siam-thanksgiving-party
-  hrefLabel: Event details
 notes:
   - title: Get involved
     body: >-

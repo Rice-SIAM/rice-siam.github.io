@@ -3,7 +3,7 @@ import { Heading, Link } from 'accessible-astro-components'
 import RiceWordmark from './RiceWordmark.astro'
 import SiamWordmark from './SiamWordmark.astro'
 import { formatDeadline } from '@utils/opportunities'
-import { isHttpUrl, type NewsletterData } from '@utils/newsletter'
+import { formatListingOrder, isHttpUrl, type NewsletterData } from '@utils/newsletter'
 import { formatCompactDateRange } from '@utils/events'
 
 interface Props {
@@ -54,34 +54,34 @@ const headline = issue.headline ?? `Your newsletter from ${site.shortName}`
     ) : null
   }
 
-  <section class="card card-feature">
-    {featured.kicker ? <p class="feature-kicker">{featured.kicker}</p> : null}
-    <Heading level="h2">{featured.title}</Heading>
-    {
-      featured.when ? (
-        <p class="feature-when">{featured.location ? `${featured.when} · ${featured.location}` : featured.when}</p>
-      ) : null
-    }
-    <p>{featured.summary}</p>
-    {
-      featured.href && featured.hrefLabel ? (
-        <p>
-          <Link href={featured.href} isExternal={isHttpUrl(featured.href)}>
-            {featured.hrefLabel}
-          </Link>
-        </p>
-      ) : null
-    }
-    {
-      featured.registrationUrl ? (
-        <p>
-          <Link href={featured.registrationUrl} isExternal={isHttpUrl(featured.registrationUrl)}>
-            Registration details
-          </Link>
-        </p>
-      ) : null
-    }
-  </section>
+  {
+    featured ? (
+      <section class="card card-feature">
+        {featured.kicker ? <p class="feature-kicker">{featured.kicker}</p> : null}
+        <Heading level="h2">{featured.title}</Heading>
+        {featured.when ? (
+          <p class="feature-when">{featured.location ? `${featured.when} · ${featured.location}` : featured.when}</p>
+        ) : null}
+        <p>{featured.summary}</p>
+        {featured.href && featured.hrefLabel ? (
+          <p>
+            <Link href={featured.href} isExternal={isHttpUrl(featured.href)}>
+              {featured.hrefLabel}
+            </Link>
+          </p>
+        ) : null}
+        {featured.registrationUrl ? (
+          <p>
+            <Link href={featured.registrationUrl} isExternal={isHttpUrl(featured.registrationUrl)}>
+              Registration details
+            </Link>
+          </p>
+        ) : null}
+      </section>
+    ) : null
+  }
+
+  {issue.opportunityUntil ? <p class="flyer-horizon">{formatListingOrder()}</p> : null}
 
   <div class="flyer-grid">
     <section class="card card-internships">
@@ -467,10 +467,16 @@ const headline = issue.headline ?? `Your newsletter from ${site.shortName}`
     text-transform: uppercase;
   }
 
-  .flyer-lede {
+  .flyer-lede,
+  .flyer-horizon {
     margin: 0 auto 1rem;
     max-width: 38rem;
     text-align: center;
+  }
+
+  .flyer-horizon {
+    color: var(--flyer-navy);
+    font-weight: 700;
   }
 
   .flyer-greeting {

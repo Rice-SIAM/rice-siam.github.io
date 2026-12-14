@@ -67,11 +67,11 @@ const NewsletterIssueSchema = z.object({
   maxJobs: z.number().int().positive().default(4),
   maxFellowships: z.number().int().positive().default(4),
   maxConferences: z.number().int().positive().default(4),
-  // Internships, jobs, and fellowships with a later apply-by date wait for a later issue.
-  // Listings with no deadline are omitted. The opportunities page still lists them.
+  // A listing with a later apply-by date waits for a later issue.
+  // A listing with no apply-by date is included and sorts after the dated ones.
   opportunityUntil: z.coerce.date().optional(),
   omitOpportunityIds: z.array(z.string()).default([]),
-  featured: NewsletterFeaturedSchema,
+  featured: NewsletterFeaturedSchema.optional(),
   notes: z.array(NewsletterLinkSchema).default([]),
   follow: z
     .object({
@@ -111,7 +111,7 @@ export type NewsletterFollow = {
 export type NewsletterData = {
   site: SiteData
   issue: NewsletterIssue
-  featured: NewsletterFeatured
+  featured?: NewsletterFeatured
   events: EventEntry[]
   internships: OpportunityEntry[]
   jobs: OpportunityEntry[]
@@ -122,6 +122,10 @@ export type NewsletterData = {
 
 export function getNewsletterIssue(): NewsletterIssue {
   return NewsletterIssueSchema.parse(loadYaml('newsletter.yaml'))
+}
+
+export function formatListingOrder(): string {
+  return 'Soonest apply-by date first.'
 }
 
 export function isHttpUrl(href: string): boolean {
@@ -141,8 +145,12 @@ export function eventWhenWhere(event: EventEntry): string {
   return event.data.location ? `${when} · ${event.data.location}` : when
 }
 
-async function resolveFeatured(issue: NewsletterIssue): Promise<NewsletterFeatured> {
+async function resolveFeatured(issue: NewsletterIssue): Promise<NewsletterFeatured | undefined> {
   const { featured } = issue
+  if (!featured) {
+    return undefined
+  }
+
   if (!featured.eventId) {
     return {
       kicker: featured.kicker,
@@ -201,7 +209,7 @@ function forThisIssue(opportunity: OpportunityEntry, until?: Date): boolean {
 
   const deadline = opportunity.data.deadline
   if (!deadline) {
-    return false
+    return true
   }
 
   return deadline.valueOf() <= until.valueOf()
@@ -274,25 +282,32 @@ export function renderNewsletterText(data: NewsletterData, site: URL | string): 
     lines.push(issue.intro, '')
   }
 
-  if (featured.kicker) {
-    lines.push(featured.kicker)
+  if (featured) {
+    if (featured.kicker) {
+      lines.push(featured.kicker)
+    }
+    lines.push(featured.title)
+    if (featured.when) {
+      lines.push(featured.location ? `${featured.when} · ${featured.location}` : featured.when)
+    }
+    lines.push(featured.summary)
+    if (featured.href) {
+      lines.push(toAbsoluteUrl(featured.href, site))
+    }
+    if (featured.registrationUrl) {
+      lines.push(toAbsoluteUrl(featured.registrationUrl, site))
+    }
+    lines.push('')
   }
-  lines.push(featured.title)
-  if (featured.when) {
-    lines.push(featured.location ? `${featured.when} · ${featured.location}` : featured.when)
+
+  if (issue.opportunityUntil) {
+    lines.push(formatListingOrder(), '')
   }
-  lines.push(featured.summary)
-  if (featured.href) {
-    lines.push(toAbsoluteUrl(featured.href, site))
-  }
-  if (featured.registrationUrl) {
-    lines.push(toAbsoluteUrl(featured.registrationUrl, site))
-  }
-  lines.push('')
 
   pushOpportunityBlock(lines, 'Internships', internships)
   pushOpportunityBlock(lines, 'Jobs', jobs)
   pushOpportunityBlock(lines, 'Fellowships', fellowships)
+  lines.push('All opportunities', toAbsoluteUrl('/opportunities', site), '')
 
   if (conferences.length > 0) {
     lines.push(issue.conferencesTitle, '')
@@ -302,6 +317,7 @@ export function renderNewsletterText(data: NewsletterData, site: URL | string): 
       lines.push(conference.data.summary)
       lines.push(conference.data.url, '')
     }
+    lines.push('All conferences', toAbsoluteUrl('/conferences', site), '')
   }
 
   for (const note of issue.notes) {

@@ -63,7 +63,8 @@ featured:
 ## Cadence
 
 - **One issue each month.** `id` is `YYYY-MM`. Increment `issue`. Set `asOf` to the day you build the issue.
-- **Featured block.** Use `featured.eventId` when a chapter event has a date. If the month has no dated chapter event, feature a deadline or meeting that is already on the site. Do not invent a gathering, a date, or a room.
+- **Featured block.** Use `featured.eventId` when a chapter event has a date. If the month has no chapter gathering, omit `featured`. Do not feature a conference the chapter does not host. Do not invent a gathering, a date, or a room.
+- **Listings.** Set `opportunityUntil` to the latest apply-by date this issue should include. Internships, jobs, and fellowships print soonest first, up to the caps. The caps are maxima. Listings with no apply-by date follow the dated ones. Conferences are the next few meetings and do not use that cutoff.
 - **New dates during the month.** Add the event file when the date is known. Leave `location` off until the room is confirmed. The event appears on the events page at the next site rebuild. If that month’s issue has not gone out, add the event there. Otherwise it joins the next monthly issue, unless officers send a separate event email.
 - **After the event.** Leave the file in `src/content/events/`. It moves under Past events on the next rebuild. Do not keep a separate history YAML.
 
