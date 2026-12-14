@@ -6,7 +6,7 @@ level: both
 location: New York, NY
 audience: Advanced undergraduates or students in the first years of a graduate program in physics, chemistry, materials science, or a related field.
 url: https://apply.interfolio.com/198117
-summary: Eleven-week, in-person internship on algorithms and codes for catalytic reactions and materials. June 1 to August 13, 2027. Applications close at 11:59 p.m. Eastern.
+summary: For advanced undergraduates or students in the first years of a graduate program, on algorithms and codes for catalytic reactions and materials. June 1 to August 13, 2027. Applications close at 11:59 p.m. Eastern.
 showSummary: true
 deadline: 2027-01-15
 ---
