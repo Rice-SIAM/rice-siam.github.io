@@ -19,7 +19,7 @@ asOf: 2026-12-16T00:00:00-06:00
 maxEvents: 8
 maxOpportunities: 10
 maxJobs: 13
-maxFellowships: 9
+maxFellowships: 8
 maxConferences: 5
 conferencesTitle: Conferences and workshops
 # Dated listings after this day wait. Listings with no apply-by date are included after the dated ones.
