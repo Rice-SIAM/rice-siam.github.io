@@ -10,8 +10,10 @@ issue: 4
 month: December 2026
 headline: Newsletter
 greeting: Hi, Rice SIAM.
-intro: >-
-  Happy holidays. The fall semester ends Tuesday, December 15.
+intro: |
+  Happy holidays. Have a good break. The fall semester ends Tuesday, December 15.
+
+  First-year CMOR PhD students, qualifying exams are in Duncan Hall 1049 from 9 a.m. to 1 p.m. Analysis (CMOR 500) is Wednesday, January 6. Numerical Analysis (CMOR 524) and Linear and Integer Programming (CMOR 541) are Thursday, January 7.
 subject: 'Rice SIAM — December 2026: Happy holidays'
 asOf: 2026-12-16T00:00:00-06:00
 maxEvents: 8

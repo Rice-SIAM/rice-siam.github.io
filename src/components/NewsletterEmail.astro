@@ -17,7 +17,15 @@ const { site, issue, featured, internships, jobs, fellowships, conferences } = d
   <Heading level="h1">{issue.subject}</Heading>
 
   {issue.greeting ? <p class="email-greeting">{issue.greeting}</p> : null}
-  {issue.intro ? <p>{issue.intro}</p> : null}
+  {
+    issue.intro
+      ? issue.intro
+          .split(/\n\s*\n/)
+          .map((paragraph) => paragraph.trim())
+          .filter(Boolean)
+          .map((paragraph) => <p>{paragraph}</p>)
+      : null
+  }
 
   {
     featured ? (
