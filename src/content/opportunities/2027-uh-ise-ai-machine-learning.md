@@ -7,5 +7,6 @@ audience: PhD in industrial and systems engineering or a closely related field b
 url: https://careers.uh.edu/jobs/assistant-professor-ai-machine-learning-houston-texas-united-states
 summary: Tenure-track assistant professor in industrial and systems engineering beginning Fall 2027, specializing in AI and machine learning. Full consideration is December 1, 2026, and review continues until the position is filled.
 showSummary: true
-deadline: 2026-12-01
+# December 1, 2026 is full consideration. Review continues until the position is filled. This field is not shown on the page.
+removeAfter: 2027-08-31
 ---

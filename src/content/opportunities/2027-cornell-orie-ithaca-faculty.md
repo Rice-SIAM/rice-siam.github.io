@@ -7,5 +7,6 @@ audience: PhD in operations research, mathematics, statistics, or a related fiel
 url: https://academicjobsonline.org/ajo/jobs/32633
 summary: Open-rank tenure-track faculty, with preference for financial engineering and modern artificial intelligence, including discrete optimization. Full consideration is December 1, 2026, and review continues until the position is filled.
 showSummary: true
-deadline: 2026-12-01
+# December 1, 2026 is full consideration. Applications continue until the position is filled. This field is not shown on the page.
+removeAfter: 2027-08-31
 ---
